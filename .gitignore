@@ -1,0 +1,26 @@
+# Local media library and personal data
+player/
+inbox/
+state/
+artwork/
+podcasts.list
+cookies.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp

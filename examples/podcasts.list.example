@@ -1,0 +1,8 @@
+# Subscriptions: Name|RSS feed|number of newest episodes|author (optional)
+#
+# Copy this file to ~/Music/podcasts.list and adjust it.
+# Lines starting with # and empty lines are ignored.
+#
+# Example:
+# The Daily|https://feeds.simplecast.com/54nAGcIl|3|The New York Times
+# My Favorite Show|https://example.com/feed.xml|5|Host Name
