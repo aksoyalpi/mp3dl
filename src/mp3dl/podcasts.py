@@ -18,7 +18,7 @@ from . import tagging
 
 UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
+    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 )
 AUDIO_EXT = {".mp3", ".m4a", ".m4b", ".aac", ".ogg", ".oga", ".opus", ".wav", ".flac"}
 
