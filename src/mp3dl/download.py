@@ -87,12 +87,16 @@ def podcast(
     if "youtube.com" in url or "youtu.be" in url:
         category = "Audiobooks" if book else "Podcasts"
         root = config.library / category
+        show_name = show or "%(channel,uploader|Podcast)s"
         template = (
-            f"{root}/%(channel,uploader|Podcast)s/"
+            f"{root}/{show_name}/"
             "%(upload_date>%Y-%m-%d)s - %(title)s.%(ext)s"
         )
         print(f"-> podcast (YouTube): {url}")
-        command = ytdlp_base(config) + [
+        command = ytdlp_base(config)
+        if latest and ("list=" in url or "/show/" in url):
+            command += ["--playlist-items", f"1-{latest}"]
+        command += [
             "--audio-quality",
             str(quality),
             "-o",

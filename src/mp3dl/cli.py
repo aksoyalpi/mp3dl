@@ -85,7 +85,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("podcast", aliases=["feed"], help="download a podcast (RSS or YouTube)")
     p.add_argument("url")
-    p.add_argument("--latest", type=int, default=0, help="only the N newest episodes")
+    p.add_argument("--latest", type=int, default=0, help="RSS: N newest episodes; playlist: first N items")
     p.add_argument("--show", help="override the show/book title")
     p.add_argument("--author", help="override the author")
     p.add_argument("--book", action="store_true", help="store as audiobook")
