@@ -125,21 +125,38 @@ def podcast(
         die(str(exc))
 
 
-def album(config: Config, url: str) -> None:
+def album(
+    config: Config,
+    url: str,
+    *,
+    artist: str | None = None,
+    album: str | None = None,
+    performer: str | None = None,
+    year: str | None = None,
+) -> None:
     need_url(url)
     config.ensure_dirs()
     root = config.library / "Music"
     album_artist = ""
 
     if "list=" in url:
-        lines = _metadata(url, ALBUM_ARTIST_FMT, ALBUM_FMT, playlist_item=1)
-        album_artist = _clean(lines[0] if lines else None, "Unknown Artist")
-        album = _clean(lines[1] if len(lines) > 1 else None, "Unknown Album")
+        lines = [] if artist and album and year else _metadata(
+            url,
+            ALBUM_ARTIST_FMT,
+            ALBUM_FMT,
+            "%(release_year,upload_date>%Y|)s",
+            playlist_item=1,
+        )
+        album_artist = _clean(artist or (lines[0] if lines else None), "Unknown Artist")
+        album_title = _clean(album or (lines[1] if len(lines) > 1 else None), "Unknown Album")
+        release_year = year or (lines[2] if len(lines) > 2 else None)
         template = (
-            f"{root}/{album_artist}/{album}/"
+            f"{root}/{album_artist}/{album_title}/"
             "%(playlist_index)02d - %(track,title)s.%(ext)s"
         )
     else:
+        album_title = ""
+        release_year = year
         template = (
             f"{root}/%(album_artist,artist,creator,uploader|Unknown Artist)s/"
             "%(album|Singles)s/%(track,title)s.%(ext)s"
@@ -163,10 +180,13 @@ def album(config: Config, url: str) -> None:
 
     if album_artist:
         tagging.process_dir(
-            root / album_artist / album,
+            root / album_artist / album_title,
             root,
             kind="music",
+            artist=performer,
+            album=album_title or None,
             albumartist=album_artist,
+            date=f"{release_year}-01-01" if release_year else None,
         )
     else:
         tagging.tag_tree(root, kind="music")

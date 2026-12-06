@@ -60,6 +60,9 @@ The `mp3dl` executable is placed in `~/.local/bin`.
 # One album from YouTube Music
 mp3dl album "https://music.youtube.com/playlist?list=OLAK5uy_..."
 
+# Fix or override the album metadata while downloading
+mp3dl album "URL" --artist "Artist" --album "Album" --performer "Artist" --year 1979
+
 # A single track
 mp3dl track "https://www.youtube.com/watch?v=..."
 
@@ -86,7 +89,7 @@ mp3dl sync
 
 | Command | Purpose |
 |---|---|
-| `mp3dl album <URL>` | Download a YouTube Music album or playlist |
+| `mp3dl album <URL> [--artist X] [--album Y] [--performer Z] [--year YYYY]` | Download a YouTube Music album or playlist |
 | `mp3dl track <URL>` | Download one track and ignore playlist parameters |
 | `mp3dl set --artist X --album Y "URL\|Title" ...` | Combine videos into one album |
 | `mp3dl book <URL> [--author X] [--title Y] [--limit N]` | Download an audiobook |

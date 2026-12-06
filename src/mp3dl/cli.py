@@ -53,6 +53,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("album", aliases=["playlist"], help="download a YouTube Music album/playlist")
     p.add_argument("url")
+    p.add_argument("--artist", help="album artist (overrides metadata)")
+    p.add_argument("--album", help="album title (overrides metadata)")
+    p.add_argument("--performer", help="track artist for every track")
+    p.add_argument("--year", help="release year")
 
     p = sub.add_parser("track", aliases=["song"], help="download a single track")
     p.add_argument("url")
@@ -106,7 +110,14 @@ def dispatch(args: argparse.Namespace, config) -> None:
     command = args.command
 
     if command in {"album", "playlist"}:
-        download.album(config, args.url)
+        download.album(
+            config,
+            args.url,
+            artist=args.artist,
+            album=args.album,
+            performer=args.performer,
+            year=args.year,
+        )
     elif command in {"track", "song"}:
         download.track(config, args.url)
     elif command in {"set", "collection", "videos"}:
